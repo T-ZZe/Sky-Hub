@@ -1,0 +1,93 @@
+# ==============================
+#  SkyFFA - configuration
+#  (FFA, kits, zones protégées /claim, PNJ /npc)
+# ==============================
+
+ffa:
+  # Nom du monde FFA : mets le MÊME nom que npcs.ffa.world dans le config.yml de SkyHub
+  world: ffa
+  # Mode de jeu appliqué à l'arrivée dans une zone
+  gamemode: SURVIVAL
+  item-despawn-seconds: 180   # objet au sol plus de X secondes = il disparaît (0 = désactivé)
+  block-mob-spawns: true      # aucun mob n'apparaît dans les zones FFA
+  leader-glow: true           # le joueur avec le plus de kills (depuis sa mort) de chaque zone brille en doré
+  leader-glow-min-kills: 1    # kills minimum pour briller
+  combat-seconds: 20          # combat après avoir frappé / être frappé : pas de déco, pas de /spawn ni /lobby
+  teleport-delay-seconds: 5   # /spawn et /lobby en FFA : X secondes sans bouger (0 = instantané)
+
+# Kits du FFA
+kits:
+  give-on-respawn: true   # rééquipe le dernier kit utilisé dans la zone au respawn
+  cooldown-seconds: 300   # après /kit set, /kit <1-3> (ou les boutons de l'éditeur) : 5 min avant de pouvoir refaire /kit, /kit set, /kit <1-3> ou /kit create dans la même zone (0 = aucun). Permission skyhub.kit.bypass : ignore.
+  disabled-zones: [crystal]   # zones où les kits ne peuvent pas être pris (clés : uhc, mace, crystal, cart, pot)
+
+# Zones protégées (/claim)
+claims:
+  max-volume: 2000000     # taille max d'une zone (en blocs)
+  blocks-per-tick: 10000  # blocs traités par tick pendant une sauvegarde / reconstruction (baisse si ça lag)
+
+# World FFA : un vrai monde (relief normal) avec une bordure carrée.
+# On y apparaît à un endroit aléatoire. La bordure grandit avec le nombre de joueurs
+# et toute la zone change de place toutes les 1h30.
+world-ffa:
+  enabled: true
+  world: worldffa            # créé automatiquement (relief normal)
+  gamemode: SURVIVAL
+  block-mob-spawns: true     # aucun mob n'apparaît dans le World FFA (false = mobs normaux)
+  # Kit du World FFA (photo) : armure diamant avec trim ; tous les X kills sans mourir une pièce passe en netherite
+  kit-trim-pattern: rib          # motif du trim (nom Minecraft : rib, silence, spire, eye, vex, ward, tide...)
+  kit-trim-material: netherite   # matériau du trim (netherite, redstone, quartz, gold, diamond...)
+  block-netherite-items: true    # objets en netherite : impossibles à ramasser / jeter, ils disparaissent à la mort
+  kit-cooldown-seconds: 300      # délai (5 min) avant de pouvoir reprendre le kit après l'avoir reçu (0 = aucun)
+  armor-upgrade-kills: 7         # bottes, casque, jambières, puis plastron en netherite (7, 14, 21, 28 kills)
+  base-size: 250             # côté de la zone au départ (250 = 250x250 blocs)
+  players-per-step: 5        # tous les X joueurs dans le monde...
+  size-step: 250             # ...la bordure grandit de X blocs (5 joueurs = 500x500, 10 = 750x750...)
+  growth-seconds: 10         # durée de l'agrandissement de la bordure
+  zone-change-minutes: 90    # toutes les 1h30 : nouvelle zone, tout le monde est téléporté dedans
+  max-center: 10000          # le centre de la nouvelle zone reste entre -X et +X
+  min-move: 1500             # distance minimale entre l'ancienne et la nouvelle zone
+  warnings: [300, 60, 30, 10, 5, 4, 3, 2, 1]   # annonces (en secondes avant le changement de zone)
+
+# Les spawns des zones sont enregistrés ici avec /ffa spawn <zone> (section ffa-spawns)
+
+# Messages (format MiniMessage)
+messages:
+  players-only: "<red>Cette commande est réservée aux joueurs."
+  no-permission: "<red>Tu n'as pas la permission."
+  reloaded: "<green>Configuration rechargée."
+  world-closed: "<red>%name%<red> est actuellement fermé."
+  hub-missing: "<red>Le hub est indisponible (plugin SkyHub absent)."
+  ffa-combat-tag: "<red>⚔ Tu es en combat pendant <white>%seconds%</white> s : tu ne peux ni te déconnecter ni te téléporter !"
+  ffa-combat-bar: "<red>⚔ En combat : <white>%seconds%</white> s"
+  ffa-combat-end: "<green>Tu n'es plus en combat."
+  ffa-combat-quit: "<red>☠ <white>%player%</white> s'est déconnecté en plein combat !"
+  ffa-in-combat: "<red>Impossible en combat ! <gray>(encore %seconds% s)"
+  spawn-only-ffa: "<red>/spawn ne fonctionne que dans le FFA (pour le hub, fais <white>/lobby</white>)."
+  spawn-done: "<green>Tu es de retour au spawn de ta zone !"
+  tp-start: "<yellow>Téléportation dans <white>%seconds%</white> s... <gray>Ne bouge pas (tu peux bouger la caméra)."
+  tp-bar: "<yellow>Téléportation dans <white>%seconds%</white> s... <gray>ne bouge pas"
+  tp-already: "<red>Une téléportation est déjà en cours."
+  tp-cancelled-move: "<red>Téléportation annulée : tu as bougé !"
+  tp-cancelled-combat: "<red>Téléportation annulée : tu es entré en combat !"
+  spawn-worldffa: "<red>Pas de /spawn dans le World FFA (la zone bouge). Pour le hub, fais <white>/lobby</white>."
+  worldffa-join: "<gray>Direction le <green>World FFA</green><gray> : apparition aléatoire !"
+  worldffa-already: "<red>Tu es déjà dans le World FFA."
+  worldffa-grow: "<green>La zone s'agrandit : <white>%size%x%size%</white> !"
+  worldffa-warn: "<yellow>⚠ La zone change dans <white>%time%</white> ! Tu seras téléporté dans la nouvelle zone."
+  worldffa-change: "<gold>La zone a changé ! Nouvelle zone : <white>%size%x%size%</white>. Tu es téléporté à un endroit aléatoire."
+  ffa-board-created: "<green>Classement posé ici. Clique dessus pour changer la période (heure, jour, semaine, mois)."
+  ffa-board-removed: "<yellow>Classement le plus proche retiré."
+  ffa-board-none: "<red>Aucun classement à moins de 8 blocs."
+  ffa-board-usage: "<yellow>/ffa classement <uhc|mace|crystal|cart|pot|worldffa> [kills|morts|streak] <gray>| <yellow>/ffa classement remove"
+  worldkit-set: "<green>Kit du World FFA remplacé par ton inventaire actuel (stuff, armure, main secondaire). <white>/ffa worldkit reset</white> revient au kit par défaut."
+  worldkit-given: "<green>Kit du World FFA reçu."
+  worldkit-none: "<red>Aucun kit défini. Équipe-toi puis fais <white>/ffa worldkit set</white>."
+  worldkit-usage: "<yellow>/ffa worldkit set <gray>(copie ton inventaire comme kit) <yellow>| /ffa worldkit give"
+  worldkit-reset: "<green>Kit du World FFA remis par défaut (celui de la photo)."
+  worldkit-received: "<green>Kit du World FFA reçu ! <gray>Tous les 7 kills sans mourir, ton armure passe en netherite."
+  worldkit-cooldown: "<red>Ton kit sera de nouveau disponible dans <white>%time%</white>. <gray>Fais <white>/kit</white> à ce moment-là pour le reprendre."
+  worldkit-upgrade: "<aqua>⚔ %kills% kills ! <white>Tes %piece%</white> passent en netherite."
+  kit-zone-disabled: "<red>Les kits ne peuvent pas être pris dans la zone <white>%zone%</white>."
+  kit-cooldown: "<red>Tu as déjà pris un kit dans la zone <white>%zone%</white> : attends <white>%time%</white> avant de refaire /kit, /kit set ou /kit <1-3>."
+  ffa-leader-new: "<gold>⭐ <white>%player%</white> mène avec <white>%kills%</white> kill(s) : il brille en doré !"
