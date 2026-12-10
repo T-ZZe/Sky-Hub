@@ -1,0 +1,5 @@
+# SkyStaff
+# Raison utilisée par le warn de l'objet « Warn » (sans saisie) et par /warn sans raison
+warn-reason: "Comportement inapproprié"
+# Le mode staff active aussi le vanish (désactivé en quittant le mode)
+auto-vanish: true
