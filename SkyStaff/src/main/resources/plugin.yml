@@ -1,0 +1,54 @@
+name: SkyStaff
+version: '${project.version}'
+main: fr.skystaff.SkyStaffPlugin
+api-version: '1.21.11'
+softdepend: [SkyHub, SkyFFA]
+description: Mode staff (stuff d'objets), freeze, vanish, warn avec confirmation et commandes de modération.
+commands:
+  staff:
+    description: "Active / désactive le mode staff (/staff, /staff off)"
+    usage: /staff [off]
+  freeze:
+    description: Freeze / dégèle un joueur
+    usage: /freeze <joueur>
+  vanish:
+    description: Active / désactive le vanish
+    aliases: [v]
+    usage: /vanish
+  warn:
+    description: Avertir un joueur
+    usage: /warn <joueur> <raison>
+  warns:
+    description: Voir les warns d'un joueur
+    usage: /warns <joueur>
+  clearwarns:
+    description: Effacer les warns d'un joueur
+    usage: /clearwarns <joueur>
+  mute:
+    description: Rendre muet un joueur
+    usage: /mute <joueur> [durée|perm] [raison]
+  unmute:
+    description: Rendre la parole à un joueur
+    usage: /unmute <joueur>
+  kick:
+    description: Expulser un joueur
+    usage: /kick <joueur> [raison]
+  ban:
+    description: Bannir un joueur (durée facultative : 30m, 2h, 7d, perm)
+    usage: /ban <joueur> [durée|perm] [raison]
+  pardon:
+    description: Débannir un joueur
+    usage: /pardon <joueur>
+  perm:
+    description: "Grades du staff (OP uniquement) : /perm <joueur> <helper|modo|admin|remove> | list | info <joueur>"
+    usage: /perm <joueur> <helper|modo|admin|remove>
+  invsee:
+    description: Voir / modifier l'inventaire d'un joueur
+    usage: /invsee <joueur>
+permissions:
+  skystaff.use:
+    description: Mode staff et commandes de modération
+    default: op
+  skystaff.see:
+    description: Voit les joueurs en vanish (par défaut : skystaff.use)
+    default: false
