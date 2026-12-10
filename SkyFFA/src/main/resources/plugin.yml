@@ -1,0 +1,35 @@
+name: SkyFFA
+version: '${project.version}'
+main: fr.skyffa.SkyFfaPlugin
+api-version: '1.21.11'
+# SkyHub est chargé avant : /hub (retour au hub depuis le FFA) et le mob FFA du hub viennent de lui
+softdepend: [SkyHub]
+description: FFA (5 zones + World FFA, combat, /spawn), kits, zones protégées et PNJ. Séparé de SkyHub.
+commands:
+  spawn:
+    description: "Retour au spawn de ta zone FFA (5 s sans bouger, impossible en combat)"
+    permission: skyhub.spawn
+  ffa:
+    description: "/ffa spawn <zone> | /ffa classement <zone> [kills|morts|streak] | /ffa worldkit set|give|reset | /ffa worldffa [info|newzone] | /ffa token give|ec <joueur> | /ffa reload (admin) | /ffa menu"
+  kit:
+    description: "Kits du FFA : /kit (3 livres) | dans le World FFA : /kit <mode> | admin : /kit create <zone>, /kit sp <zone>"
+    usage: /kit [set <1-3> | <1-3> | create <zone> | sp <zone> | <mode>]
+  world:
+    description: "Shop du World FFA : /world shop (admin : add <prix> | remove <n> | list)"
+    usage: /world shop
+  claim:
+    description: Zones protegees (admin)
+    usage: /claim <wand|pos1|pos2|create|flag|save|restore|expire|rebuild|list|info|delete>
+  npc:
+    description: PNJ personnalises (admin)
+    usage: /npc <mob> <interface|interaction> <nom> [couleur]
+permissions:
+  skyhub.kit.bypass:
+    description: Ignore le cooldown de 5 min des kits
+    default: false
+  skyhub.spawn:
+    description: Utiliser /spawn (FFA)
+    default: true
+  skyhub.combat.bypass:
+    description: Ignore le combat FFA (déco, téléportations) et le délai de 5 s de /spawn et /lobby
+    default: false
